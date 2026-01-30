@@ -60,6 +60,22 @@
                 <el-icon><Clock /></el-icon>
                 <span>时间轴</span>
               </el-menu-item>
+              <el-menu-item index="/graph">
+                <el-icon><Connection /></el-icon>
+                <span>元素图谱</span>
+              </el-menu-item>
+              <el-menu-item index="/themes">
+                <el-icon><DataAnalysis /></el-icon>
+                <span>主题分析</span>
+              </el-menu-item>
+              <el-menu-item index="/universe">
+                <el-icon><Share /></el-icon>
+                <span>梦境宇宙</span>
+              </el-menu-item>
+              <el-menu-item index="/journal">
+                <el-icon><Notebook /></el-icon>
+                <span>梦境日记</span>
+              </el-menu-item>
               <el-menu-item index="/settings">
                 <el-icon><Setting /></el-icon>
                 <span>设置</span>
@@ -93,6 +109,10 @@ import {
   HomeFilled,
   Edit,
   Clock,
+  Connection,
+  DataAnalysis,
+  Share,
+  Notebook,
   Setting
 } from '@element-plus/icons-vue';
 
@@ -154,12 +174,17 @@ const handleMenuSelect = (index: string) => {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
+  position: relative;
+  z-index: 1;
 }
 
 .app-header {
-  background: rgba(255, 255, 255, 0.95);
-  backdrop-filter: blur(10px);
-  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg, rgba(255, 255, 255, 0.15) 0%, rgba(255, 255, 255, 0.1) 100%);
+  backdrop-filter: blur(20px);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  box-shadow:
+    0 4px 24px rgba(0, 0, 0, 0.1),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
   padding: 0 20px;
   height: 70px;
   display: flex;
@@ -178,16 +203,73 @@ const handleMenuSelect = (index: string) => {
 .app-title {
   font-size: 24px;
   font-weight: bold;
-  color: #667eea;
+  color: #ffffff;
   display: flex;
   align-items: center;
   gap: 10px;
   margin: 0;
+  text-shadow: 0 2px 8px rgba(0, 0, 0, 0.2);
+}
+
+// 自定义菜单样式
+:deep(.el-menu) {
+  background: transparent !important;
+  border: none !important;
+
+  .el-menu-item {
+    color: rgba(255, 255, 255, 0.9) !important;
+    border-bottom: 2px solid transparent !important;
+    transition: all 0.3s ease;
+    font-weight: 500;
+
+    &:hover {
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #ffffff !important;
+    }
+
+    &.is-active {
+      background: rgba(255, 255, 255, 0.15) !important;
+      color: #ffffff !important;
+      border-bottom-color: #ffffff !important;
+    }
+  }
 }
 
 .app-main {
   flex: 1;
   padding: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+// 对话框样式优化
+:deep(.el-dialog) {
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+  backdrop-filter: blur(30px);
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+  border-radius: 16px;
+
+  .el-dialog__header {
+    background: linear-gradient(135deg, rgba(102, 126, 234, 0.3) 0%, rgba(118, 75, 162, 0.3) 100%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 20px;
+    border-radius: 16px 16px 0 0;
+  }
+
+  .el-dialog__title {
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+  }
+
+  .el-dialog__body {
+    color: #ffffff;
+  }
+
+  .el-form-item__label {
+    color: #ffffff !important;
+  }
 }
 
 .fade-enter-active,

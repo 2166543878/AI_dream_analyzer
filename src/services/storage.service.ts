@@ -1,6 +1,6 @@
 // 本地存储服务
 import localforage from 'localforage';
-import type { Dream, AppSettings } from '../types/dream';
+import type { Dream, AppSettings, SharedDream, DreamUniverseStory } from '../types/dream';
 import { encryptData, decryptData } from '../utils/encryption';
 
 class StorageService {
@@ -113,6 +113,67 @@ class StorageService {
   // 获取设置
   async getSettings(): Promise<AppSettings | null> {
     return await this.db.getItem<AppSettings>('settings');
+  }
+
+  // === 共享梦境相关方法 ===
+
+  // 保存共享梦境（不加密，因为是公开的）
+  async saveSharedDream(sharedDream: SharedDream): Promise<void> {
+    await this.db.setItem(`shared_dream_${sharedDream.id}`, sharedDream);
+  }
+
+  // 获取所有共享梦境
+  async getAllSharedDreams(): Promise<SharedDream[]> {
+    const keys = await this.db.keys();
+    const sharedDreamKeys = keys.filter(key => key.startsWith('shared_dream_'));
+
+    const sharedDreams: SharedDream[] = [];
+    for (const key of sharedDreamKeys) {
+      const dream = await this.db.getItem<SharedDream>(key);
+      if (dream) {
+        // 转换日期字符串为 Date 对象
+        dream.date = new Date(dream.date);
+        dream.sharedAt = new Date(dream.sharedAt);
+        sharedDreams.push(dream);
+      }
+    }
+
+    // 按分享时间倒序排序
+    return sharedDreams.sort((a, b) => b.sharedAt.getTime() - a.sharedAt.getTime());
+  }
+
+  // 删除共享梦境
+  async deleteSharedDream(id: string): Promise<void> {
+    await this.db.removeItem(`shared_dream_${id}`);
+  }
+
+  // 保存梦境宇宙故事
+  async saveDreamUniverseStory(story: DreamUniverseStory): Promise<void> {
+    await this.db.setItem(`universe_story_${story.id}`, story);
+  }
+
+  // 获取所有梦境宇宙故事
+  async getAllDreamUniverseStories(): Promise<DreamUniverseStory[]> {
+    const keys = await this.db.keys();
+    const storyKeys = keys.filter(key => key.startsWith('universe_story_'));
+
+    const stories: DreamUniverseStory[] = [];
+    for (const key of storyKeys) {
+      const story = await this.db.getItem<DreamUniverseStory>(key);
+      if (story) {
+        // 转换日期字符串为 Date 对象
+        story.generatedAt = new Date(story.generatedAt);
+        stories.push(story);
+      }
+    }
+
+    // 按生成时间倒序排序
+    return stories.sort((a, b) => b.generatedAt.getTime() - a.generatedAt.getTime());
+  }
+
+  // 删除梦境宇宙故事
+  async deleteDreamUniverseStory(id: string): Promise<void> {
+    await this.db.removeItem(`universe_story_${id}`);
   }
 }
 

@@ -25,6 +25,26 @@ const router = createRouter({
       component: () => import('../views/Timeline.vue')
     },
     {
+      path: '/graph',
+      name: 'graph',
+      component: () => import('../views/DreamGraph.vue')
+    },
+    {
+      path: '/themes',
+      name: 'themes',
+      component: () => import('../views/ThemeAnalysis.vue')
+    },
+    {
+      path: '/universe',
+      name: 'universe',
+      component: () => import('../views/DreamUniverse.vue')
+    },
+    {
+      path: '/journal',
+      name: 'journal',
+      component: () => import('../views/DreamJournal.vue')
+    },
+    {
       path: '/settings',
       name: 'settings',
       component: () => import('../views/Settings.vue')

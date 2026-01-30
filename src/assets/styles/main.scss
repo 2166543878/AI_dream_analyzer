@@ -14,25 +14,77 @@ body {
 #app {
   min-height: 100vh;
   background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+  position: relative;
+
+  // 添加动态背景效果 - 增强层次感和深度
+  &::before {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background:
+      radial-gradient(circle at 20% 50%, rgba(120, 119, 198, 0.4) 0%, transparent 50%),
+      radial-gradient(circle at 80% 80%, rgba(138, 43, 226, 0.35) 0%, transparent 50%),
+      radial-gradient(circle at 40% 20%, rgba(72, 118, 255, 0.3) 0%, transparent 50%),
+      radial-gradient(circle at 60% 60%, rgba(255, 175, 123, 0.08) 0%, transparent 40%);
+    pointer-events: none;
+    z-index: 0;
+    animation: backgroundShift 20s ease-in-out infinite;
+  }
+
+  // 添加微妙的纹理层
+  &::after {
+    content: '';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-image:
+      repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 2px,
+        rgba(255, 255, 255, 0.02) 2px,
+        rgba(255, 255, 255, 0.02) 4px
+      );
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.5;
+  }
 }
 
-// 自定义滚动条
+// 背景动画
+@keyframes backgroundShift {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+// 自定义滚动条 - 更现代的设计
 ::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
+  width: 10px;
+  height: 10px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f1f1f1;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: 10px;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #888;
-  border-radius: 4px;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.6) 0%, rgba(118, 75, 162, 0.6) 100%);
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #555;
+  background: linear-gradient(135deg, rgba(102, 126, 234, 0.8) 0%, rgba(118, 75, 162, 0.8) 100%);
 }
 
 // 动画
@@ -47,21 +99,141 @@ body {
   }
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+
 .fade-in {
   animation: fadeIn 0.5s ease-out;
 }
 
-// 卡片样式
+// 玻璃态卡片样式 - 使用柔和的青绿到粉橙渐变，与紫色背景形成优雅对比
 .dream-card {
-  background: white;
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  background: linear-gradient(135deg,
+    rgba(129, 230, 217, 0.15) 0%,    // 柔和青绿色
+    rgba(255, 175, 123, 0.12) 100%   // 温暖粉橙色
+  );
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: 20px;
+  padding: 24px;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.12),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3),
+    inset 0 -1px 0 rgba(129, 230, 217, 0.1);
   transition: all 0.3s ease;
 
   &:hover {
     transform: translateY(-4px);
-    box-shadow: 0 8px 12px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg,
+      rgba(129, 230, 217, 0.2) 0%,
+      rgba(255, 175, 123, 0.18) 100%
+    );
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.18),
+      inset 0 1px 0 rgba(255, 255, 255, 0.4),
+      inset 0 -1px 0 rgba(129, 230, 217, 0.2);
+    border-color: rgba(255, 255, 255, 0.35);
+  }
+}
+
+// 全局 Element Plus 卡片样式覆盖 - 使用温暖的渐变色调
+.el-card {
+  background: linear-gradient(135deg,
+    rgba(255, 255, 255, 0.18) 0%,      // 更明亮的白色基调
+    rgba(255, 223, 186, 0.15) 50%,     // 温暖的杏色中间调
+    rgba(186, 230, 253, 0.12) 100%     // 柔和的天蓝色
+  ) !important;
+  backdrop-filter: blur(20px);
+  border: 1px solid rgba(255, 255, 255, 0.35) !important;
+  box-shadow:
+    0 8px 32px rgba(0, 0, 0, 0.15),
+    inset 0 1px 0 rgba(255, 255, 255, 0.4),
+    0 4px 16px rgba(255, 223, 186, 0.1) !important;
+  border-radius: 16px !important;
+  transition: all 0.3s ease;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      0 12px 40px rgba(0, 0, 0, 0.2),
+      inset 0 1px 0 rgba(255, 255, 255, 0.5),
+      0 6px 20px rgba(255, 223, 186, 0.15) !important;
+    border-color: rgba(255, 255, 255, 0.45) !important;
+  }
+
+  .el-card__header {
+    background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.25) 0%,
+      rgba(255, 223, 186, 0.2) 100%
+    );
+    border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+    padding: 20px;
+    color: #ffffff;
+    font-weight: 600;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  }
+
+  .el-card__body {
+    color: #ffffff;
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.05);
+  }
+}
+
+// 输入框样式优化
+.el-input__wrapper,
+.el-textarea__inner,
+.el-select .el-input__wrapper {
+  background: rgba(255, 255, 255, 0.15) !important;
+  border: 1px solid rgba(255, 255, 255, 0.3) !important;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1) !important;
+  transition: all 0.3s ease;
+  color: #ffffff !important;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+
+  &:hover {
+    border-color: rgba(255, 255, 255, 0.5) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+
+  &:focus,
+  &.is-focus {
+    border-color: rgba(255, 255, 255, 0.7) !important;
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.1) !important;
+    background: rgba(255, 255, 255, 0.2) !important;
+  }
+}
+
+.el-input__inner,
+.el-textarea__inner {
+  color: #ffffff !important;
+
+  &::placeholder {
+    color: rgba(255, 255, 255, 0.6) !important;
+  }
+}
+
+// 按钮样式优化
+.el-button--primary {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  border: none !important;
+  box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3) !important;
+
+  &:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(102, 126, 234, 0.4) !important;
+  }
+
+  &:active {
+    transform: translateY(0);
   }
 }
 
@@ -70,6 +242,8 @@ body {
   max-width: 1200px;
   margin: 0 auto;
   padding: 20px;
+  position: relative;
+  z-index: 1;
 
   @media (max-width: 768px) {
     padding: 10px;
